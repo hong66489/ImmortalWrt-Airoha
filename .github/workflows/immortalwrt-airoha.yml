@@ -151,7 +151,7 @@ jobs:
         df -hT $GITHUB_WORKSPACE
         git clone "$REPO_URL" -b "$REPO_BRANCH" openwrt
         cd openwrt
-        sed -i 's/"lan1 lan2 lan3 lan4"/"lan2 lan3 lan4" "eth1"/g' target/linux/airoha/an7581/base-files/etc/board.d/02_network
+        sed -i 's/ucidef_set_interface_lan "lan1 lan2 lan3 lan4"/ucidef_set_interfaces_lan_wan "lan2 lan3 lan4" "eth1"/g' target/linux/airoha/an7581/base-files/etc/board.d/02_network
         echo "OPENWRT_PATH=$PWD" >> $GITHUB_ENV
         VERSION_INFO=$(git show -s --date=short --format="作者: %an<br/>时间: %cd<br/>内容: %s<br/>hash: %H")
         echo "VERSION_INFO=$VERSION_INFO" >> $GITHUB_ENV
